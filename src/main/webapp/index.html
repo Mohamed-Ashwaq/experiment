@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Explorer</title>
+
+<style>
+body {
+    font-family: Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #e0f7fa;
+}
+
+.frame-container {
+    display: grid;
+    grid-template-columns: 35% 65%;
+    height: 100vh;
+}
+
+.left-frame {
+    background-color: #b2dfdb;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.right-frame {
+    background-color: #e1f5fe;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+h1 {
+    color: #00695c;
+    text-align: center;
+    font-size: 24px;
+}
+
+h2 {
+    color: #00796b;
+    font-size: 18px;
+}
+
+table {
+    width: 100%;
+    border: 2px solid #00695c;
+    background-color: #ffffff;
+}
+
+table, th, td {
+    border: 1px solid #00695c;
+}
+
+th {
+    background-color: #26a69a;
+    color: white;
+    padding: 8px;
+}
+
+td {
+    padding: 6px;
+    color: #333;
+}
+
+.circle-map {
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 20px auto;
+    border: 6px solid #00695c;
+    background-color: #87CEEB;
+    position: relative;
+}
+
+.circle-map iframe {
+    width: 800px;
+    height: 800px;
+    border: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.info-box {
+    border: 3px solid #00695c;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: #ffffff;
+}
+
+ul {
+    list-style: square;
+    color: #00695c;
+}
+
+li {
+    margin: 8px 0;
+    color: #333;
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background-color: #26a69a;
+    margin: 15px 0;
+}
+
+p {
+    color: #333;
+    line-height: 1.5;
+}
+
+.name-tag {
+    text-align: right;
+    color: #00695c;
+    font-weight: bold;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 2px solid #00695c;
+}
+
+.wonders-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.wonder-box {
+    border: 3px solid #333;
+    padding: 15px;
+    background-color: white;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    text-decoration: none;
+    display: block;
+}
+
+.wonder-box:hover {
+    background-color: #ffe0b2;
+}
+
+.wonder-name {
+    font-weight: bold;
+    color: #00695c;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.wonder-country {
+    color: #666;
+    font-size: 13px;
+}
+
+/* ✅ FIXED VIDEO / AUDIO BOX */
+.video-box {
+    border: 4px solid #00695c;
+    padding: 15px;
+    margin: 30px auto;
+    background-color: #ffffff;
+    width: 80%;
+    text-align: center;
+}
+
+.video-box h2 {
+    color: #00695c;
+    margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="frame-container">
+
+<!-- LEFT FRAME -->
+<div class="left-frame">
+    <h1>World Explorer</h1>
+
+    <h2>Wars and Locations</h2>
+    <table>
+        <tr><th>War Name</th><th>Location</th></tr>
+        <tr><td>World War I</td><td>Europe</td></tr>
+        <tr><td>World War II</td><td>Global</td></tr>
+        <tr><td>Vietnam War</td><td>Vietnam</td></tr>
+        <tr><td>Korean War</td><td>Korea</td></tr>
+        <tr><td>Gulf War</td><td>Iraq</td></tr>
+        <tr><td>Napoleonic Wars</td><td>Europe</td></tr>
+        <tr><td>Civil War</td><td>USA</td></tr>
+    </table>
+
+    <hr>
+
+    <div class="info-box">
+        <h2>IMPORTANT INFORMATION</h2>
+        <p><b>This is a paragraph title about HTML and CSS.</b>
+        HTML gives structure and CSS adds design.</p>
+
+        <h2>Important HTML Tags:</h2>
+        <ul>
+            <li><b>&lt;table&gt;</b> - Creates tables</li>
+            <li><b>&lt;a&gt;</b> - Creates hyperlinks</li>
+            <li><b>&lt;iframe&gt;</b> - Embeds content</li>
+        </ul>
+
+        <div class="name-tag">
+            Created by: Mohamed Ashwaq
+        </div>
+    </div>
+</div>
+
+<!-- RIGHT FRAME -->
+<div class="right-frame">
+    <h1>Tamil Nadu Map</h1>
+
+    <div class="circle-map">
+        <iframe
+        src="https://www.google.com/maps?q=Rajalakshmi+Engineering+College,Chennai,Tamil+Nadu&z=13&output=embed"
+        loading="lazy"></iframe>
+    </div>
+
+    <p style="text-align:center; color:#d32f2f; font-weight:bold;">
+        📍 Rajalakshmi Engineering College – Tamil Nadu
+    </p>
+
+    <!-- ✅ AUDIO SECTION (ONLY CHANGE YOU ASKED) -->
+    <div class="video-box">
+        <h2>🎵 Thalapathy – Kacheri</h2>
+        <audio controls>
+            <source src="Kacheri.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+    </div>
+
+    <hr>
+
+    <h2 style="text-align:center;">Seven Wonders of the World</h2>
+
+    <div class="wonders-grid">
+        <a class="wonder-box" target="_blank" href="https://www.google.com/search?q=Taj+Mahal+images&tbm=isch">
+            <div class="wonder-name">Taj Mahal</div>
+            <div class="wonder-country">India</div>
+        </a>
+
+        <a class="wonder-box" target="_blank" href="https://www.google.com/search?q=Great+Wall+of+China+images&tbm=isch">
+            <div class="wonder-name">Great Wall</div>
+            <div class="wonder-country">China</div>
+        </a>
+
+        <a class="wonder-box" target="_blank" href="https://www.google.com/search?q=Colosseum+Rome+images&tbm=isch">
+            <div class="wonder-name">Colosseum</div>
+            <div class="wonder-country">Italy</div>
+        </a>
+
+        <a class="wonder-box" target="_blank" href="https://www.google.com/search?q=Petra+Jordan+images&tbm=isch">
+            <div class="wonder-name">Petra</div>
+            <div class="wonder-country">Jordan</div>
+        </a>
+
+        <a class="wonder-box" target="_blank" href="https://www.google.com/search?q=Machu+Picchu+images&tbm=isch">
+            <div class="wonder-name">Machu Picchu</div>
+            <div class="wonder-country">Peru</div>
+        </a>
+
+        <a class="wonder-box" target="_blank" href="https://www.google.com/search?q=Christ+the+Redeemer+Brazil+images&tbm=isch">
+            <div class="wonder-name">Christ the Redeemer</div>
+            <div class="wonder-country">Brazil</div>
+        </a>
+
+        <a class="wonder-box" target="_blank" href="https://www.google.com/search?q=Chichen+Itza+images&tbm=isch">
+            <div class="wonder-name">Chichen Itza</div>
+            <div class="wonder-country">Mexico</div>
+        </a>
+    </div>
+
+</div>
+</div>
+
+</body>
+</html>

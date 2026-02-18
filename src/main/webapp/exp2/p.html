@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio & Registration</title>
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .frame-container {
+            display: grid;
+            grid-template-columns: 50% 50%;
+            height: 100vh;
+        }
+
+        /* LEFT FRAME - Portfolio */
+        .left-frame {
+            background: white;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .portfolio-container {
+            max-width: 500px;
+            margin: 0 auto;
+            border: 4px solid #0d5c3d;
+            border-radius: 10px;
+            padding: 30px;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-section {
+            background: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .portfolio-section h2 {
+            color: #0d5c3d;
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-decoration: underline;
+            text-decoration-color: #0d5c3d;
+            text-decoration-thickness: 2px;
+        }
+
+        .portfolio-section h3 {
+            color: #0d5c3d;
+            font-size: 16px;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-section p {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        .portfolio-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .portfolio-section li {
+            background-color: rgba(13, 92, 61, 0.1);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            color: #333;
+            border-left: 3px solid #0d5c3d;
+            font-size: 14px;
+        }
+
+        .portfolio-section a {
+            color: #0d5c3d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .portfolio-section a:hover {
+            text-decoration: underline;
+        }
+
+        .portfolio-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .portfolio-header h1 {
+            color: #0d5c3d;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-header p {
+            color: #333;
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: #0d5c3d;
+            margin: 15px 0;
+        }
+
+        /* RIGHT FRAME - Registration Form */
+        .right-frame {
+            background: #9b59b6;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .right-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100%;
+        }
+
+        .form-container {
+            background-color: white;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-container img {
+            max-width: 200px;
+            height: auto;
+        }
+
+        .form-container h2 {
+            color: #9b59b6;
+            text-align: center;
+            margin-bottom: 25px;
+            text-decoration: underline;
+            text-decoration-color: #9b59b6;
+        }
+
+        form label {
+            display: block;
+            color: #9b59b6;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #9b59b6;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background-color: white;
+        }
+
+        form input:focus {
+            outline: none;
+            border-color: #8e44ad;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        button {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #8e44ad;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .success {
+            color: #27ae60;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .form-container hr {
+            border: none;
+            height: 2px;
+            background: #9b59b6;
+            margin: 20px 0;
+        }
+
+        .form-container p {
+            color: #9b59b6;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .gif-container {
+            text-align: center;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .gif-container hr {
+            border: none;
+            height: 3px;
+            background: white;
+            margin: 20px auto;
+            width: 80%;
+        }
+
+        .gif-container img {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="frame-container">
+        <!-- LEFT FRAME - Portfolio -->
+        <div class="left-frame">
+            <div class="portfolio-container">
+                <!-- Header -->
+                <div class="portfolio-header">
+                    <img src="myimage.png" alt="Mohamed Ashwaq" style="width: 150px; height: 150px; border-radius: 50%; border: 3px solid #0d5c3d; margin-bottom: 15px;">
+                    <h1>Mohamed Ashwaq</h1>
+                    <p>AIML Student | ML Learner</p>
+                    <p>Chennai, Tamil Nadu</p>
+                </div>
+
+                <hr>
+
+                <!-- All Information in One Form -->
+                <h2>Personal Information</h2>
+                <p><strong>Name:</strong> Mohamed Ashwaq</p>
+                <p><strong>Role:</strong> AIML Pursuing Student, ML Learner</p>
+                <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+
+                <hr>
+
+                <h2>Education</h2>
+                <p><strong>College:</strong> Rajalakshmi Engineering College</p>
+                <p><strong>Degree:</strong> B.Tech in Artificial Intelligence and Machine Learning</p>
+                <p><strong>Year:</strong> Second Year (Graduating 2028)</p>
+                <p><strong>CGPA:</strong> 8.2/10</p>
+
+                <hr>
+
+                <h2>Technical Skills</h2>
+                <ul>
+                    <li>C Programming</li>
+                    <li>Python</li>
+                    <li>Java</li>
+                    <li>SQL</li>
+                    <li>Machine Learning</li>
+                    <li>API Integration</li>
+                </ul>
+
+                <hr>
+
+                <h2>Project</h2>
+                <h3>PDF Question Answering System</h3>
+                <p><strong>Description:</strong> A system that extracts and provides answers from PDF documents using Python libraries and API keys.</p>
+                <p><strong>Technologies:</strong> Python, PDF Libraries, API Integration</p>
+
+                <hr>
+
+                <h2>Contact Information</h2>
+                <p><strong>Email:</strong> <a href="mailto:mohamedashwaq.y.2024.aiml@rajalakshmi.edu.in">mohamedashwaq.y.2024.aiml@rajalakshmi.edu.in</a></p>
+                <p><strong>GitHub:</strong> <a href="https://github.com/Mohamed-Ashwaq" target="_blank">github.com/Mohamed-Ashwaq</a></p>
+                <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/mohamed-ashwaq-2149a5331/" target="_blank">linkedin.com/in/mohamed-ashwaq</a></p>
+            </div>
+        </div>
+
+        <!-- RIGHT FRAME - Registration Form -->
+        <div class="right-frame">
+            <div class="right-content">
+                <div class="form-container">
+                <div class="logo-container">
+                    <img src="logo.png" alt="Rajalakshmi Engineering College Logo">
+                </div>
+                
+                <h2>Registration Form</h2>
+                <p>Please fill in all fields to register</p>
+
+                <hr>
+
+                <form id="registrationForm">
+                    <!-- First Name -->
+                    <label>First Name:</label>
+                    <input type="text" id="firstName">
+                    <div class="error" id="firstNameError">First name must be at least 6 alphabets only!</div>
+
+                    <!-- Last Name -->
+                    <label>Last Name:</label>
+                    <input type="text" id="lastName">
+                    <div class="error" id="lastNameError">Last name is required!</div>
+
+                    <!-- Email -->
+                    <label>E-mail:</label>
+                    <input type="text" id="email">
+                    <div class="error" id="emailError">Invalid email format! Use: name@domain.com</div>
+
+                    <!-- Password -->
+                    <label>Password:</label>
+                    <input type="password" id="password">
+                    <div class="error" id="passwordError">Password must be at least 6 characters!</div>
+
+                    <!-- Mobile Number -->
+                    <label>Mobile Number:</label>
+                    <input type="text" id="mobile">
+                    <div class="error" id="mobileError">Mobile number must be exactly 10 digits!</div>
+
+                    <!-- Address -->
+                    <label>Address:</label>
+                    <input type="text" id="address">
+                    <div class="error" id="addressError">Address is required!</div>
+
+                    <div class="button-group">
+                        <button type="submit">Register</button>
+                    </div>
+
+                    <div class="success" id="successMessage">✓ Registration Successful!</div>
+                </form>
+            </div>
+
+            <!-- GIF Section Below Form -->
+            <div class="gif-container">
+                <hr>
+                <img src="ezgif.com-speed (1).gif" alt="Animation">
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        // Get form and all input elements
+        const form = document.getElementById('registrationForm');
+        const firstName = document.getElementById('firstName');
+        const lastName = document.getElementById('lastName');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const mobile = document.getElementById('mobile');
+        const address = document.getElementById('address');
+        const successMessage = document.getElementById('successMessage');
+
+        // Form submit event
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            hideAllErrors();
+            successMessage.style.display = 'none';
+            
+            let isValid = true;
+            
+            if (!validateFirstName()) isValid = false;
+            if (!validateLastName()) isValid = false;
+            if (!validateEmail()) isValid = false;
+            if (!validatePassword()) isValid = false;
+            if (!validateMobile()) isValid = false;
+            if (!validateAddress()) isValid = false;
+            
+            if (isValid) {
+                successMessage.style.display = 'block';
+            }
+        });
+
+        // Validation Functions
+        function validateFirstName() {
+            const value = firstName.value.trim();
+            const alphabetOnly = /^[A-Za-z]+$/;
+            
+            if (value.length < 6 || !alphabetOnly.test(value)) {
+                document.getElementById('firstNameError').style.display = 'block';
+                firstName.style.borderColor = '#e74c3c';
+                return false;
+            }
+            firstName.style.borderColor = '#27ae60';
+            return true;
+        }
+
+        function validateLastName() {
+            const value = lastName.value.trim();
+            
+            if (value === '') {
+                document.getElementById('lastNameError').style.display = 'block';
+                lastName.style.borderColor = '#e74c3c';
+                return false;
+            }
+            lastName.style.borderColor = '#27ae60';
+            return true;
+        }
+
+        function validateEmail() {
+            const value = email.value.trim();
+            const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            
+            if (!emailPattern.test(value)) {
+                document.getElementById('emailError').style.display = 'block';
+                email.style.borderColor = '#e74c3c';
+                return false;
+            }
+            email.style.borderColor = '#27ae60';
+            return true;
+        }
+
+        function validatePassword() {
+            const value = password.value;
+            
+            if (value.length < 6) {
+                document.getElementById('passwordError').style.display = 'block';
+                password.style.borderColor = '#e74c3c';
+                return false;
+            }
+            password.style.borderColor = '#27ae60';
+            return true;
+        }
+
+        function validateMobile() {
+            const value = mobile.value.trim();
+            const digitOnly = /^[0-9]{10}$/;
+            
+            if (!digitOnly.test(value)) {
+                document.getElementById('mobileError').style.display = 'block';
+                mobile.style.borderColor = '#e74c3c';
+                return false;
+            }
+            mobile.style.borderColor = '#27ae60';
+            return true;
+        }
+
+        function validateAddress() {
+            const value = address.value.trim();
+            
+            if (value === '') {
+                document.getElementById('addressError').style.display = 'block';
+                address.style.borderColor = '#e74c3c';
+                return false;
+            }
+            address.style.borderColor = '#27ae60';
+            return true;
+        }
+
+        function hideAllErrors() {
+            const errors = document.querySelectorAll('.error');
+            errors.forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            firstName.style.borderColor = '#9b59b6';
+            lastName.style.borderColor = '#9b59b6';
+            email.style.borderColor = '#9b59b6';
+            password.style.borderColor = '#9b59b6';
+            mobile.style.borderColor = '#9b59b6';
+            address.style.borderColor = '#9b59b6';
+        }
+
+        firstName.addEventListener('blur', validateFirstName);
+        lastName.addEventListener('blur', validateLastName);
+        email.addEventListener('blur', validateEmail);
+        password.addEventListener('blur', validatePassword);
+        mobile.addEventListener('blur', validateMobile);
+        address.addEventListener('blur', validateAddress);
+    </script>
+</body>
+</html>
